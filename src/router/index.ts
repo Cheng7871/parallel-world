@@ -1,0 +1,7 @@
+import {createRouter,createWebHistory} from 'vue-router';import {useAuthStore} from '../stores/auth';
+const router=createRouter({history:createWebHistory(),scrollBehavior:()=>({top:0}),routes:[
+{path:'/',component:()=>import('../views/HomeView.vue')},{path:'/login',component:()=>import('../views/LoginView.vue'),meta:{guestOnly:true}},{path:'/register',component:()=>import('../views/RegisterView.vue'),meta:{guestOnly:true}},
+{path:'/worlds',component:()=>import('../views/ExploreWorldsView.vue')},{path:'/world/create',component:()=>import('../views/CreateWorldView.vue'),meta:{requiresAuth:true}},{path:'/world/:slug',component:()=>import('../views/WorldDetailView.vue')},
+{path:'/community',component:()=>import('../views/CommunityView.vue')},{path:'/post/create',component:()=>import('../views/CreatePostView.vue'),meta:{requiresAuth:true}},{path:'/post/:id',component:()=>import('../views/PostDetailView.vue')},
+{path:'/profile/:username',component:()=>import('../views/ProfileView.vue')},{path:'/my',component:()=>import('../views/MyView.vue'),meta:{requiresAuth:true}},{path:'/:pathMatch(.*)*',component:()=>import('../views/NotFoundView.vue')} ]});
+router.beforeEach(to=>{const auth=useAuthStore();if(to.meta.requiresAuth&&!auth.user)return {path:'/login',query:{redirect:to.fullPath}};if(to.meta.guestOnly&&auth.user)return '/'});export default router;

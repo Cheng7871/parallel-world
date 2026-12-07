@@ -1,0 +1,1 @@
+<template><section class="page-section narrow"><div class="empty-state"><div class="mini-avatar large">P</div><b>平行世界居民</b><span>个人主页资料模块将在后续阶段接入。</span></div></section></template>

@@ -1,0 +1,1 @@
+<template><section class="empty-state not-found"><b class="not-found-code">404</b><h2>这个世界暂时不存在</h2><p>也许入口藏在别处。</p><RouterLink to="/" class="btn-primary">返回首页</RouterLink></section></template>
